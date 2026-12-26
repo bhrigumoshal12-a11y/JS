@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>Rock Paper Scissors</title> 
+  </head>
+
+  <body>
+    <p>Rock Paper Scissors optimized via object</p>
+
+<!-- Code of optimized via function definition, and object -->
+<!-- In JavaScript, && is a logical operator ("and"), not a way to chain two separate statements together. Use a semicolon ; to separate two statements inside { } -->
+
+    <button class = "R" 
+    onclick="
+    pickcompmov();
+    if (Computerchoice === 'R') {ResultR='Tie'; score.ties++ ;}
+    else if (Computerchoice === 'P') {ResultR='You lose'; score.losses++ ;}
+    else {ResultR='You win'; score.wins++ ;}
+    alert(`Computer chose ${Computerchoice} and that's why ${ResultR}. ${score.wins}, ${score.losses}, ${score.ties}`);
+    "
+    >Rock</button>
+
+    <button class = "P" 
+    onclick="
+    pickcompmov();
+    if (Computerchoice === 'R') {ResultP='You win'; score.wins++ ;}
+    else if (Computerchoice === 'P') {ResultP='Tie'; score.ties++ ;}
+    else {ResultP='You lose'; score.losses++ ;}
+    alert(`Computer chose ${Computerchoice} and that's why ${ResultP}. ${score.wins}, ${score.losses}, ${score.ties}`);
+    "
+    >Paper</button>
+
+    <button class = "S" 
+    onclick="
+    pickcompmov();
+    if (Computerchoice === 'R') {ResultS='You lose'; score.losses++ ;}
+    else if (Computerchoice === 'P') {ResultS='You win'; score.wins++ ;}
+    else {ResultS='Tie'; score.ties++ ;}
+    alert(`Computer chose ${Computerchoice} and that's why ${ResultS}. ${score.wins}, ${score.losses}, ${score.ties}`);
+    "
+    >Scissors</button> 
+
+    <button class = "RS"
+    onclick="
+    score.wins=score.losses=score.ties=0;
+    localStorage.removeItem('score')
+    alert(`Values Reset`);
+    "
+    >Reset</button>
+
+    <script>
+
+      let score= JSON.parse(localStorage.getItem('score')) || {
+        wins:0,
+        losses:0,
+        ties:0,
+        };
+
+      /* !score is same as score===null
+      We shortened the OG vers - 
+
+      if (!score){score=
+        {wins:0, losses:0, ties:0
+      }};
+      */
+
+      let Computerchoice;
+      function pickcompmov () {
+        const randonum = Math.random();
+        Computerchoice = randonum <= 1/3 ? 'R' : randonum <= 2/3 ? 'P' : 'S';
+      }
+
+      localStorage.setItem(score, JSON.stringify(score));
+
+    </script>
+
+  </body>
+</html>
+

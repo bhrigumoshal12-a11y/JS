@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>DOM Projects</title> 
+    <style>
+
+      .subscribe-button{
+        border:none;
+        padding:10px 15px;
+        border-radius:16px;
+        color:white;
+        background-color:black;
+        font-weight:505;
+        cursor:pointer;
+        margin-bottom:30 px;
+      }
+
+      .is-subscribed{
+        padding:10px 15px;
+        border-radius:16px;
+        background-color:rgb(240, 240, 240);
+        color:rgb(0, 0, 0);
+        font-weight:510;
+      }
+
+      .cost-input{
+        padding:10px;
+        padding-right:20px;
+        border:1px solid black;
+      }
+
+      .js-calculate-button{
+        border:none;
+        color:white;
+        background-color:green;
+        padding:11px;
+      }
+
+      body{
+        font-family:Arial, Helvetica, sans-serif;
+      }
+
+    </style>
+
+  </head>
+
+  <body>
+    <p>Youtube Subscribe Button</p>
+    <button onclick="
+    subscribe();
+    " class="js-subscribe-button subscribe-button">Subscribe</button>
+
+    <p>Amazon Shipping Calc</p>
+    <input placeholder="Enter Amount" class="js-cost-input cost-input"
+    onkeydown=" 
+    handlecostkeydown(event);
+    ">
+    <button onclick="
+    calculatetotal();
+    " class="js-calculate-button"
+    >Calculate Total</button>
+
+    <p class="js-total-count"></p>
+
+    <script>
+
+      function handlecostkeydown(){
+        if (event.key === 'Enter'){
+          calculatetotal();
+        }
+      }
+
+      function calculatetotal(){
+      const inputelement = document.querySelector('.js-cost-input');
+      let cost = Number(inputelement.value);
+      if (cost < 40){
+        cost += 10;
+      }
+
+      document.querySelector('.js-total-count').innerHTML= `$${cost}`;
+
+      }
+
+      function subscribe () {
+      const buttonelement = document.querySelector('.js-subscribe-button');
+
+      if (buttonelement.innerHTML === 'Subscribe')
+      {buttonelement.innerHTML = 'Subscribed';
+      buttonelement.classList.add('is-subscribed');} else {buttonelement.innerHTML = 'Subscribe';
+        buttonelement.classList.remove('is-subscribed');
+      }}
+    
+    </script>
+
+  </body>
+</html>
+

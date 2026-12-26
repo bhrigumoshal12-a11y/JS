@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html>
+
+  <head>
+    <title>Rock Paper Scissors</title> 
+  </head>
+
+  <body>
+    <p>Rock Paper Scissors without Optimize</p>
+<!-- 
+    console.log(true || false) OR
+    console.log (true && false) AND - false
+    console.log (true && true) AND - true -->
+
+    <!-- ---------------------------------------------------------------------------------------- -->
+
+<!-- METHOD 1 LONG METHOD GLOBAL LOCAL VAR
+    <button class="r" onclick="
+    const randonum = Math.random();
+    let ComputerchoicesR= '';
+    if (randonum>=0 && randonum<1/3) {ComputerchoicesR = 'R'}
+    else if (randonum>=1/3 && randonum<2/3) {ComputerchoicesR='P'}
+    else {ComputerchoicesR='S'}
+
+    let ResultR='';
+    if (ComputerchoicesR === 'R') {ResultR='Tie'}
+    else if (ComputerchoicesR === 'P') {ResultR='You lose'}
+    else {ResultR='You win'}
+
+    alert(`Computer chose ${ComputerchoicesR} and that's why ${ResultR}`);
+
+    ">Rock</button>
+
+    <button class="p" onclick="
+    const randonum2 = Math.random();
+    let ComputerchoicesP= '';
+    if (randonum2>=0 && randonum2<1/3) {ComputerchoicesP = 'R'}
+    else if (randonum2>=1/3 && randonum2<2/3) {ComputerchoicesP='P'}
+    else {ComputerchoicesP='S'}
+
+    let ResultP='';
+    if (ComputerchoicesP === 'R') {ResultP='You win'}
+    else if (ComputerchoicesP === 'P') {ResultP='Tie'}
+    else {ResultP='You lose'}
+
+    alert(`Computer chose ${ComputerchoicesP} and that's why ${ResultP}`);
+    
+    ">Paper</button>
+    <button class="s" onclick="
+    const randonum3  = Math.random(); 
+    let ComputerchoicesS= '';
+    if (randonum3>=0 && randonum3<1/3) {ComputerchoicesS = 'R'}
+    else if (randonum3>=1/3 && randonum3<2/3) {ComputerchoicesS='P'}
+    else {ComputerchoicesS='S'}
+
+    let ResultS='';
+    if (ComputerchoicesS === 'R') {ResultS='You lose'}
+    else if (ComputerchoicesS === 'P') {ResultS='You win'}
+    else {ResultS='Tie'}
+
+    alert(`Computer chose ${ComputerchoicesS} and that's why ${ResultS}`);
+    
+    ">Scissors</button> -->
+
+    <!-- ---------------------------------------------------------------------------------------- -->
+
+    <!-- <script class="MyOG_pythonref_script">
+METHOD 2 IF LOOP BUT SELF BADLY IMPLEMENTED
+      const randonum = Math.floor(Math.random()*3);
+
+      // Computer randomly selects a move
+      const choices = ["R", "P", "S"];
+      const Computerchoices= choices[Math.floor((Math.random())*3)];
+
+      // Comparison of Results (New mem unlocked && represents and || represents or)
+
+      if (Computerchoices=="R" && choices=="S" 
+        || Computerchoices=="S" && choices=="P"||
+        Computerchoices=="P" && choices=="R") 
+
+        {console.log(`Computer Wins because Computer chose ${Computerchoices}`)}
+
+      else if (Computerchoices==choices) {console.log("Draw")}
+
+      else {console.log(`You win because Computer chose ${Computerchoices}`)}  
+
+    </script> -->
+
+<!-- The critical mistakes and logical errors 
+1. never captured the user's move
+2. the variable choices is an array, so comparing it to a string will always be false.
+3. the computer's choice is generated only once when the script loads, so it will not change for each game. -->
+
+    <!-- ---------------------------------------------------------------------------------------- -->
+
+    <!-- TERNARY OPERATOR SHORTCUT TO BE UNDERSTOOD
+    const result = true ? 'truthy' : 'falsy';
+        │       │   │    │     │    │
+        │       │   │    │     │    └── Value returned if condition is falsy ('else' branch)
+        │       │   │    │     └─────── Colon separates the two outcomes
+        │       │   │    └───────────── Value returned if condition is truthy ('if' branch)
+        │       │   └────────────────── Question mark checks the condition
+        │       └────────────────────── Condition (Any boolean, truthy, or falsy expression)
+        └────────────────────────────── Variable storing the final outcome ('truthy')
+    Best example - 
+Before (if-else):
+
+let ResultR = '';
+if (ComputerchoicesR === 'R') { ResultR = 'Tie'; }
+else if (ComputerchoicesR === 'P') { ResultR = 'You lose'; }
+else { ResultR = 'You win'; }
+
+After (nested ternary):
+
+let ResultR = ComputerchoicesR === 'R' ? 'Tie'
+            : ComputerchoicesR === 'P' ? 'You lose'
+            : 'You win';
+-->
+
+    <button class = "R" 
+    onclick="
+    const randonum = Math.random();
+    let ComputerchoiceR = randonum <= 1/3 ? 'R' : randonum <= 2/3 ? 'P' : 'S';
+    if (ComputerchoiceR === 'R') {ResultR='Tie'}
+    else if (ComputerchoiceR === 'P') {ResultR='You lose'}
+    else {ResultR='You win'}
+    alert(`Computer chose ${ComputerchoiceR} and that's why ${ResultR}`);
+    "
+    >Rock</button>
+
+    <button class = "P" 
+    onclick="
+    const randonum2 = Math.random();
+    let ComputerchoiceP = randonum2 <= 1/3 ? 'R' : randonum2 <= 2/3 ? 'P' : 'S';
+    if (ComputerchoiceP === 'R') {ResultP='You win'}
+    else if (ComputerchoiceP === 'P') {ResultP='Tie'}
+    else {ResultP='You lose'}
+    alert(`Computer chose ${ComputerchoiceP} and that's why ${ResultP}`);
+    "
+    >Paper</button>
+
+    <button class = "S" 
+    onclick="
+    const randonum3 = Math.random();
+    let ComputerchoiceS = randonum3 <= 1/3 ? 'R' : randonum3 <= 2/3 ? 'P' : 'S';
+    if (ComputerchoiceS === 'R') {ResultS='You lose'}
+    else if (ComputerchoiceS === 'P') {ResultS='You win'}
+    else {ResultS='Tie'}
+    alert(`Computer chose ${ComputerchoiceS} and that's why ${ResultS}`);
+    "
+    >Scissors</button> 
+
+  </body>
+</html>

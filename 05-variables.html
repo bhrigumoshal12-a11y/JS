@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Variables</title> 
+  </head>
+  <body>
+<!-- ; is like . in Eng lang -->
+    <script>
+      let variable1=3;
+      console.log(variable1);
+
+      let calculation=2+2;
+      console.log(calculation+2);
+
+      const message="hello";
+      console.log(message);
+
+      variable1+=2;
+      console.log(variable1);
+
+// So Far these codes are looking similar to python rules. Also let is used to declare a variable. 
+
+// Ways to declare a new variable - let(Mutable), var(Mutable but scoping issues), const(Immutable) - 
+// Var ignores local scoping and can be accessed outside the block of code. 
+// Example -
+// if (true) {
+//   var leaked = 'oops';
+//   let trapped = 'safe';
+// }
+
+// console.log(leaked);   // ✅ "oops" — var escaped the block
+// console.log(trapped);  // ❌ ReferenceError   
+
+
+
+
+      const variable2=3;
+      console.log(variable2);
+
+      // var variable3=3;
+
+// typeof variable1 tells the type of variable1
+      console.log(typeof variable2)
+
+    </script>
+  </body>
+</html>
+
