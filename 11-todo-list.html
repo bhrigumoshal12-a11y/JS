@@ -3,17 +3,25 @@
 
   <head>
     <title>Todo list</title> 
-
+    <link rel="stylesheet" href="11-todo-list.css">
   </head>
 
   <body>
 
     <p>Todo list</p>
-    <input placeholder = "Todo name" class="js-name-input"
-    onkeydown="handlekey(event);"
-    >
-    <button onclick="addTodo();"
-    >Add</button>
+
+    <div class="todo-input-grid">
+
+      <input placeholder = "Todo name" class="js-name-input name-input">
+      <!-- For Enter key function 1
+      onkeydown="handlekey(event)  -->
+      <input type="date" class="js-input-date due-date-input">
+      <button class = "add-todo-button"onclick="addTodo();"
+      >Add</button>
+
+    </div>
+
+    <div class="js-todo-list todo-grid"></div>
 
     <script src="11-todo-list.js"> </script>
 
